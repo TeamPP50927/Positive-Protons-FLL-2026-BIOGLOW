@@ -244,19 +244,19 @@ def run_0():
     gyro_straight(430,700) 
     gyro_turn(-90,600)
     gyro_straight(-800,700)
-def run_1():
+#def run_1():
    
     #Forest Elder
-    RAM.reset_angle
-    gyro_straight(240, 700)
-    RAM.run_angle(300,-165)
-    gyro_straight(80,600)
-    RAM.run_angle(300,80)
-    gyro_straight(-140,600)
-    RAM.run_angle(-175,125)
-    gyro_straight(-200,650)
+    #RAM.reset_angle
+    #gyro_straight(240, 700)
+    #RAM.run_angle(300,-165)
+    #gyro_straight(80,600)
+    #RAM.run_angle(300,80)
+    #gyro_straight(-140,600)
+    #RAM.run_angle(-175,125)
+    #gyro_straight(-200,650)
 
-def run_2():
+def run_1():
     #Biocentric Arcitecture
     LAM.reset_angle(0)
     gyro_straight(200, 700)
@@ -268,7 +268,7 @@ def run_2():
     LAM.run_target(900, 1500)
     LAM.run_target(900, 0, wait=False)
     gyro_straight(-300, 700)
-def run_4():
+def run_3():
     #Drone Survey
     RAM.reset_angle(0)
 
@@ -278,7 +278,7 @@ def run_4():
     gyro_turn(65, 45)
     gyro_straight(-620, 850)
 
-def run_5():
+def run_4():
     #Exploding Seeds
     LAM.reset_angle(0)
 
@@ -293,7 +293,7 @@ def run_5():
 
     gyro_straight(-200, 100)
     gyro_straight(-200, 300)
-def run_6():
+def run_5():
    #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
     LAM.reset_angle(0)
@@ -348,11 +348,11 @@ def run_7():
     
     #Finished research platform
 
-def run_3(): 
+def run_2(): 
     #Moves to other side
     gyro_straight(1800,900)
 
-def run_8():
+def run_6():
    #The Big Tree   
     RAM.reset_angle(0)
     gyro_straight(300, 900)
@@ -367,7 +367,7 @@ def run_8():
     gyro_straight(-200,900)
 
     
-RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7, run_8)
+RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7)
 
 
 # --------------------------------------------------
