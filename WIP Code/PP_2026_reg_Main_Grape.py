@@ -260,7 +260,7 @@ def run_1():
     #Biocentric Arcitecture
     LAM.reset_angle(0)
     gyro_straight(200, 700)
-    LAM.run_target(400, 2600, wait=False)
+    LAM.run_target(750, 2900, wait=False)
     gyro_straight(90, 20)
     wait(1000)
     gyro_straight(-200, 100)
@@ -282,17 +282,18 @@ def run_4():
     #Exploding Seeds
     LAM.reset_angle(0)
 
-    gyro_straight(150, 350)
+    gyro_straight(150, 950)
+    LAM.run_angle(300,300, wait=False)
     gyro_turn(48, 45)
 
-    LAM.run_target(350, 300)
+    
     gyro_straight(270, 850)
+    gyro_straight(-20,300)
+    LAM.run_angle(550, -150)
+    LAM.run_angle(150, -100, wait=False)
 
-    LAM.run_target(250, 50)
-    LAM.run_target(150, -100, wait=False)
-
-    gyro_straight(-200, 100)
-    gyro_straight(-200, 300)
+    gyro_straight(-200, 200)
+    gyro_straight(-200, 900)
 def run_5():
    #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
@@ -300,24 +301,26 @@ def run_5():
     gyro_straight(400, 250)
     gyro_straight(-250, 200)
     #Completed Flip the Rock
-    RAM.run_target(150, -250,wait=False)
+    RAM.run_target(150, -225,wait=False)
     gyro_turn(45, 37)
     LAM.run_target(100, 160,wait=False)
-    gyro_straight(250, 900)
+    gyro_straight(230, 900)
     gyro_turn(-43, 37)
-    gyro_straight(420,900)
+    gyro_straight(440,900)
     #Arrived at Reaching Roots
-    RAM.run_angle(150, 100)
-    LAM.run_target(100,0,wait=False)
+    RAM.run_angle(500,120)
+    RAM.run_angle(500,-120)
+    gyro_straight(-50,150)
+    #LAM.run_target(100,0,wait=False)
     #gyro_straight(-20,50)
     #Got 10 points
-    gyro_straight(-30,150)
-    RAM.run_angle(1850,200)
-    #gyro_straight(50, 50)
-    RAM.run_target(850,0)
-    RAM.run_target(850,-250)
-    gyro_straight(30,50)
-    RAM.run_target(850,0)
+    
+    RAM.run_angle(1850,-50)
+    gyro_straight(40, 50)
+    RAM.run_target(1850,0)
+    #RAM.run_target(850,-250)
+    #gyro_straight(30,50)
+   # RAM.run_target(600,0)
     #Got 20 points
     gyro_straight(-900, 900)
 
@@ -357,16 +360,24 @@ def run_6():
     RAM.reset_angle(0)
     gyro_straight(300, 900)
     gyro_turn(45, 45)
-    gyro_straight(380, 950)
-    gyro_turn(-43, 45)
+    gyro_straight(370, 950)
+    gyro_turn(-42, 45)
     RAM.run_angle(200,-240)
     gyro_straight(50,100)
     RAM.run_angle(200,250)
     gyro_straight(-100,300)
-    gyro_straight(200,900)
-    gyro_straight(-200,900)
+    RAM.run_angle(200,-30)
+    gyro_turn(-18,40)
+    gyro_straight(100,100)
+    #gyro_turn(-60,60)
+    #gyro_straight(200,900)
+    #gyro_straight(-200,900)
+
+def run_8():
+    RAM.run_angle(60,-60)
+    pass
     
-RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7)
+RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7, run_8)
 
 
 # --------------------------------------------------
