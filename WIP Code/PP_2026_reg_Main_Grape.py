@@ -298,26 +298,30 @@ def run_5():
    #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
     LAM.reset_angle(0)
-    gyro_straight(400, 250)
+    gyro_straight(420, 250)
     gyro_straight(-250, 200)
     #Completed Flip the Rock
-    RAM.run_target(150, -225,wait=False)
+    RAM.run_target(150, -280,wait=False)
     gyro_turn(45, 37)
-    LAM.run_target(100, 160,wait=False)
-    gyro_straight(230, 900)
+    #LAM.run_target(100, 160,wait=False)
+    gyro_straight(270, 900)
     gyro_turn(-43, 37)
-    gyro_straight(440,900)
+    gyro_straight(330,900)
     #Arrived at Reaching Roots
-    RAM.run_angle(500,120)
-    RAM.run_angle(500,-120)
-    gyro_straight(-50,150)
+    RAM.run_angle(150,120)
+    RAM.run_angle(150,-100)
+    #gyro_straight(20,50)
+    #wait(1000)
+    #RAM.run_angle(500,-120)
+    #gyro_straight(-50,150)
     #LAM.run_target(100,0,wait=False)
     #gyro_straight(-20,50)
     #Got 10 points
     
-    RAM.run_angle(1850,-50)
-    gyro_straight(40, 50)
-    RAM.run_target(1850,0)
+    #RAM.run_angle(1850,-100)
+    #gyro_straight(40, 50)
+    RAM.control.limits(speed=1100, acceleration=20000)
+    RAM.run_target(1100,0)
     #RAM.run_target(850,-250)
     #gyro_straight(30,50)
    # RAM.run_target(600,0)
@@ -363,7 +367,7 @@ def run_6():
     gyro_straight(370, 950)
     gyro_turn(-42, 45)
     RAM.run_angle(200,-240)
-    gyro_straight(50,100)
+    gyro_straight(70,100)
     RAM.run_angle(200,250)
     gyro_straight(-100,300)
     RAM.run_angle(200,-30)
@@ -374,8 +378,9 @@ def run_6():
     #gyro_straight(-200,900)
 
 def run_8():
-    RAM.run_angle(60,-60)
-    pass
+    RAM.reset_angle(0)
+    RAM.run_target(950,180)
+    
     
 RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7, run_8)
 
