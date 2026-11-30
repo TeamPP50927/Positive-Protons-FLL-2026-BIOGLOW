@@ -222,12 +222,12 @@ def run_0():
     RAM.run_target(400,-300)
     gyro_turn(-40,51)
     #Completed Into the Past
-    gyro_straight(130,50)
+    gyro_straight(110,50)
     RAM.run_target(600,200)
     gyro_straight(-20,100)
     RAM.run_target(250,-100)
     #Completed Fungus
-    gyro_turn(70,50)
+    gyro_turn(67,50)
     #gyro_turn(70,50)
     gyro_straight(230,200)
     RAM.run_angle(200,180)
@@ -260,10 +260,10 @@ def run_1():
     #Biocentric Arcitecture
     LAM.reset_angle(0)
     gyro_straight(200, 700)
-    LAM.run_target(750, 2900, wait=False)
+    LAM.run_target(730, 2900, wait=False)
     gyro_straight(90, 20)
     wait(1000)
-    gyro_straight(-200, 100)
+    gyro_straight(-300, 900)
     gyro_straight(30, 20)
     LAM.run_target(900, 1500)
     LAM.run_target(900, 0, wait=False)
@@ -304,30 +304,18 @@ def run_5():
     RAM.run_target(150, -280,wait=False)
     gyro_turn(45, 37)
     #LAM.run_target(100, 160,wait=False)
-    gyro_straight(270, 900)
+    gyro_straight(250, 900)
     gyro_turn(-43, 37)
     gyro_straight(330,900)
     #Arrived at Reaching Roots
     RAM.run_angle(150,120)
     RAM.run_angle(150,-100)
-    #gyro_straight(20,50)
-    #wait(1000)
-    #RAM.run_angle(500,-120)
-    #gyro_straight(-50,150)
-    #LAM.run_target(100,0,wait=False)
-    #gyro_straight(-20,50)
-    #Got 10 points
-    
-    #RAM.run_angle(1850,-100)
-    #gyro_straight(40, 50)
     RAM.control.limits(speed=1100, acceleration=20000)
-    RAM.run_target(1100,0)
-    #RAM.run_target(850,-250)
-    #gyro_straight(30,50)
-   # RAM.run_target(600,0)
+    RAM.run_target(1100, 0)
     #Got 20 points
+    RAM.run_angle(150, 100,wait=False)
     gyro_straight(-900, 900)
-
+    
 def run_7():
     #The Big Tree   
     LAM.reset_angle(0)
@@ -366,8 +354,8 @@ def run_6():
     gyro_turn(45, 45)
     gyro_straight(370, 950)
     gyro_turn(-42, 45)
-    RAM.run_angle(200,-240)
-    gyro_straight(70,100)
+    RAM.run_angle(200,-300)
+    gyro_straight(80,100)
     RAM.run_angle(200,250)
     gyro_straight(-100,300)
     RAM.run_angle(200,-30)
