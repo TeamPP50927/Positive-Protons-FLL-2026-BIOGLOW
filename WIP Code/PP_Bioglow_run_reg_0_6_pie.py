@@ -1,3 +1,4 @@
+
 """Positive Protons BIOGLOW - SPIKE Prime Pybricks single-file program.
 Last Modified: Oct 29, 2026
 
@@ -166,76 +167,6 @@ def gyro_curve(speed, radius, angle, kp=3.0):
     finally:
         drive_base.stop()
 
-def gyro_pivot(angle, speed=150, pivot="left"):
-    """
-    Gyro-controlled pivot turn.
-
-    Positive angle = Right turn
-    Negative angle = Left turn
-
-    pivot = "left"  -> Left wheel stationary
-    pivot = "right" -> Right wheel stationary
-    """
-
-    if speed <= 0:
-        raise ValueError("Speed must be positive")
-
-    if pivot not in ("left", "right"):
-        raise ValueError("Invalid pivot wheel")
-
-    if angle == 0:
-        return
-
-    drive_base.stop()
-
-    start_angle = drive_base.angle()
-    target_angle = start_angle + angle
-
-    direction = 1 if angle > 0 else -1
-
-    timer = StopWatch()
-    timeout = 5000
-
-    try:
-        while True:
-
-            current_angle = drive_base.angle()
-            error = target_angle - current_angle
-
-            # Stop when target reached or crossed
-            if direction * error <= 1.5:
-                break
-
-            if timer.time() > timeout:
-                print("Pivot timeout")
-                break
-
-            # Slow down approaching target
-            motor_speed = min(
-                speed,
-                max(30, abs(error) * 3)
-            )
-
-            if pivot == "left":
-                left_motor.brake()
-
-                # Right wheel moves backward for right turn
-                right_motor.run(-direction * motor_speed)
-
-            else:
-                right_motor.brake()
-
-                # Left wheel moves forward for right turn
-                left_motor.run(direction * motor_speed)
-
-            wait(10)
-
-    finally:
-        left_motor.brake()
-        right_motor.brake()
-
-    print("Target:", target_angle)
-    print("Actual:", drive_base.angle())
 
 def gyro_straight_stall(distance, speed=50, timeout=3000):
     """Drive until completed, stalled, or timed out."""
@@ -291,12 +222,12 @@ def run_0():
     RAM.run_target(400,-300)
     gyro_turn(-40,51)
     #Completed Into the Past
-    gyro_straight(130,50)
+    gyro_straight(110,50)
     RAM.run_target(600,200)
     gyro_straight(-20,100)
     RAM.run_target(250,-100)
     #Completed Fungus
-    gyro_turn(75,50)
+    gyro_turn(67,50)
     #gyro_turn(70,50)
     gyro_straight(230,200)
     RAM.run_angle(200,180)
@@ -312,119 +243,132 @@ def run_0():
     gyro_turn(45,600) 
     gyro_straight(430,700) 
     gyro_turn(-90,600)
-    gyro_straight(-800,700) 
+    gyro_straight(-800,700)
+#def run_1():
+   
+    #Forest Elder
+    #RAM.reset_angle
+    #gyro_straight(240, 700)
+    #RAM.run_angle(300,-165)
+    #gyro_straight(80,600)
+    #RAM.run_angle(300,80)
+    #gyro_straight(-140,600)
+    #RAM.run_angle(-175,125)
+    #gyro_straight(-200,650)
 
 def run_1():
-    gyro_straight(350,800)
-    RAM.run_angle(-200,500)
-    gyro_straight(50,50)
-    pass
-def run_2():
     #Biocentric Arcitecture
     LAM.reset_angle(0)
-    gyro_straight(195, 700)
-    LAM.run_target(700, 3200, wait=False)
+    gyro_straight(200, 700)
+    LAM.run_target(730, 2900, wait=False)
     gyro_straight(90, 20)
     wait(1000)
-    gyro_straight(-100, 20)
+    gyro_straight(-300, 900)
     gyro_straight(30, 20)
     LAM.run_target(900, 1500)
     LAM.run_target(900, 0, wait=False)
     gyro_straight(-300, 700)
-
 def run_3():
-    pass    
-   
-def run_4():
     #Drone Survey
     RAM.reset_angle(0)
-    gyro_straight(730, 150)
-    gyro_straight(-70,50)
-    gyro_turn(-55, 45)
-    #gyro_straight(-15,50)
-    #gyro_turn(15,50)
-    gyro_turn(45, 45)
+
+    gyro_straight(760, 150)
+    gyro_straight(-50, 50)
+    gyro_turn(-65, 45)
+    gyro_turn(65, 45)
     gyro_straight(-620, 850)
 
-    #gyro_straight(60, 500)
-    #RAM.run_target(650, 1980)
-    #gyro_straight(-100, 500)
-    #gyro_straight(40, 300)
-    #RAM.run_target(550, -1980)
-    #gyro_straight(-320, 500)
-
-def run_5():
+def run_4():
     #Exploding Seeds
     LAM.reset_angle(0)
-    gyro_straight(150, 350)
-    gyro_turn(48, 45)
-    LAM.run_target(350, 300)
-    gyro_straight(270, 850)
-    LAM.run_target(250, 50)
-    LAM.run_target(150, -100, wait=False)
-    gyro_straight(-200, 100)
-    gyro_straight(-200, 300)
 
-def run_6():
-    #Flip the Rock and Reaching Roots
+    gyro_straight(150, 950)
+    LAM.run_angle(300,300, wait=False)
+    gyro_turn(48, 45)
+
+    
+    gyro_straight(270, 850)
+    gyro_straight(-20,300)
+    LAM.run_angle(550, -150)
+    LAM.run_angle(150, -100, wait=False)
+
+    gyro_straight(-200, 200)
+    gyro_straight(-200, 900)
+def run_5():
+   #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
     LAM.reset_angle(0)
-    gyro_straight(400, 250)
+    gyro_straight(420, 250)
     gyro_straight(-250, 200)
     #Completed Flip the Rock
-    RAM.run_target(150, -250,wait=False)
+    RAM.run_target(150, -280,wait=False)
     gyro_turn(45, 37)
-    LAM.run_target(100, 160,wait=False)
+    #LAM.run_target(100, 160,wait=False)
     gyro_straight(250, 900)
     gyro_turn(-43, 37)
-    gyro_straight(420,900)
+    gyro_straight(330,900)
     #Arrived at Reaching Roots
-    RAM.run_angle(150, 100)
-    LAM.run_target(100,0,wait=False)
-    #gyro_straight(-20,50)
-    #Got 10 points
-    gyro_straight(-30,150)
-    RAM.run_angle(1850,200)
-    #gyro_straight(50, 50)
-    RAM.run_target(850,0)
-    RAM.run_target(850,-250)
-    gyro_straight(30,50)
-    RAM.run_target(850,0)
+    RAM.run_angle(150,120)
+    RAM.run_angle(150,-100)
+    RAM.control.limits(speed=1100, acceleration=20000)
+    RAM.run_target(1100, 0)
     #Got 20 points
-    gyro_straight(-900, 900)   
-
+    RAM.run_angle(150, 100,wait=False)
+    gyro_straight(-900, 900)
+    
 def run_7():
     #The Big Tree   
     LAM.reset_angle(0)
-    gyro_straight(300, 300)
+    gyro_straight(300, 900)
     gyro_turn(40, 45)
-    gyro_straight(490, 450)
+    gyro_straight(390, 950)
     gyro_turn(-40, 45)
-    RAM.run_target(100, -165,wait=False)
-    gyro_straight(-100, 100)
-    gyro_straight(96, 100)
-    gyro_straight(20, 10)
-    LAM.run_angle(2000, 7000)
-    gyro_straight(30, 100)
-    #Finished research platform
-    RAM.run_angle(50, 150)
-    gyro_straight(-100, 70)
+    gyro_straight(20,100)
+    RAM.run_target(2500, 3800,wait=False)
+    gyro_straight(-120, 50)
+    wait(2000)
+    gyro_straight(150, 50)
+    RAM.run_angle(500, -1500)
+    #gyro_turn(40,100)
+    gyro_straight(-150,100)
     #Finished tangled
+    #gyro_turn(-40,100)
+    gyro_straight(200, 70)
+    LAM.run_angle(1500,6500)
+    gyro_straight(50,200)
+    gyro_straight(-300,800)
+    RAM.run_angle(1500, -2000,wait=False)
+    LAM.run_angle(1500,-6200)
+    
+    
+    #Finished research platform
+
+def run_2(): 
+    #Moves to other side
+    gyro_straight(1800,900)
+
+def run_6():
+   #The Big Tree   
+    RAM.reset_angle(0)
+    gyro_straight(300, 900)
+    gyro_turn(45, 45)
+    gyro_straight(370, 950)
+    gyro_turn(-42, 45)
+    RAM.run_angle(200,-300)
+    gyro_straight(80,100)
+    RAM.run_angle(200,250)
+    gyro_straight(-100,300)
+    RAM.run_angle(200,-30)
+    gyro_turn(-18,40)
+    gyro_straight(100,100)
+    #gyro_turn(-60,60)
+    #gyro_straight(200,900)
+    #gyro_straight(-200,900)
 
 def run_8():
-    print("Starting Run 8")
-
-    drive_base.stop()
-
-    # Test right motor backward
-    right_motor.run_angle(100, -180)
-
-    wait(500)
-
-    # Test left motor backward
-    left_motor.run_angle(100, -180)
-
-    print("Motor test complete")
+    RAM.reset_angle(0)
+    RAM.run_target(950,180)
+    
     
 RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7, run_8)
 
