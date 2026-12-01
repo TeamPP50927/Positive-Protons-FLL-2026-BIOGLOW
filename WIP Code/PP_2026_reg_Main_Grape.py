@@ -72,13 +72,13 @@ def gyro_straight(distance, speed=200):
     drive_base.straight(distance)
 
 
-def gyro_turn(angle, speed=100):
+def gyro_turn(angle, speed=100, wait=True):
     """Turn signed angle in degrees at positive rate in degrees/s."""
     if speed <= 0:
         raise ValueError('Turn speed must be positive')
 
     drive_base.settings(turn_rate=speed)
-    drive_base.turn(angle)
+    drive_base.turn(angle, wait=wait)
 
 
 def gyro_curve(speed, radius, angle, kp=3.0):
@@ -244,17 +244,6 @@ def run_0():
     gyro_straight(430,700) 
     gyro_turn(-90,600)
     gyro_straight(-800,700)
-#def run_1():
-   
-    #Forest Elder
-    #RAM.reset_angle
-    #gyro_straight(240, 700)
-    #RAM.run_angle(300,-165)
-    #gyro_straight(80,600)
-    #RAM.run_angle(300,80)
-    #gyro_straight(-140,600)
-    #RAM.run_angle(-175,125)
-    #gyro_straight(-200,650)
 
 def run_1():
     #Biocentric Arcitecture
@@ -283,10 +272,10 @@ def run_4():
     LAM.reset_angle(0)
 
     gyro_straight(150, 950)
-    LAM.run_angle(300,300, wait=False)
-    gyro_turn(48, 45)
-
-    
+    gyro_turn(48, 45,wait=False)
+    LAM.run_until_stalled(300, duty_limit=30, then=Stop.HOLD) 
+    LAM.run_angle(50,-50)
+    #LAM.run_angle(300,300, wait=False)  
     gyro_straight(270, 850)
     gyro_straight(-20,300)
     LAM.run_angle(550, -150)
@@ -301,21 +290,33 @@ def run_5():
     gyro_straight(420, 250)
     gyro_straight(-250, 200)
     #Completed Flip the Rock
-    RAM.run_target(150, -280,wait=False)
-    gyro_turn(45, 37)
+   
+    #RAM.run_target(150, -280,wait=False)
+    gyro_turn(45, 37, wait=False)
+    RAM.run_until_stalled(-150, duty_limit=30, then=Stop.HOLD)
     #LAM.run_target(100, 160,wait=False)
     gyro_straight(250, 900)
     gyro_turn(-43, 37)
-    gyro_straight(330,900)
+    gyro_straight(380,900)
     #Arrived at Reaching Roots
-    RAM.run_angle(150,120)
-    RAM.run_angle(150,-100)
+    RAM.run_angle(150,160)
+    RAM.run_angle(150,-50)
     RAM.control.limits(speed=1100, acceleration=20000)
-    RAM.run_target(1100, 0)
+    RAM.run_target(1500, 0)
     #Got 20 points
-    RAM.run_angle(150, 100,wait=False)
-    gyro_straight(-900, 900)
-    
+    #RAM.run_angle(150, 100,wait=False)
+    gyro_turn(-38,30,wait=False)
+    RAM.run_until_stalled(250, duty_limit=30, then=Stop.HOLD)
+
+    LAM.run_angle(100,160)
+    gyro_straight(50,50)
+    LAM.run_angle(100,-155)
+    gyro_straight(-50,900)
+    gyro_turn(38,50)
+    gyro_straight_stall(-900,900)
+   
+
+
 def run_7():
     #The Big Tree   
     LAM.reset_angle(0)
@@ -352,24 +353,26 @@ def run_6():
     RAM.reset_angle(0)
     gyro_straight(300, 900)
     gyro_turn(45, 45)
-    gyro_straight(370, 950)
+    gyro_straight(380, 950)
     gyro_turn(-42, 45)
     RAM.run_angle(200,-300)
-    gyro_straight(80,100)
+    gyro_straight(130,100)
     RAM.run_angle(200,250)
     gyro_straight(-100,300)
     RAM.run_angle(200,-30)
-    gyro_turn(-18,40)
-    gyro_straight(100,100)
+    #gyro_turn(-18,40)
+    #gyro_straight(100,100)
     #gyro_turn(-60,60)
     #gyro_straight(200,900)
     #gyro_straight(-200,900)
 
 def run_8():
+     #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
-    RAM.run_target(950,180)
+    LAM.reset_angle(0)
     
-    
+        
+
 RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7, run_8)
 
 
