@@ -72,13 +72,13 @@ def gyro_straight(distance, speed=200):
     drive_base.straight(distance)
 
 
-def gyro_turn(angle, speed=100, wait=True):
+def gyro_turn(angle, speed=100):
     """Turn signed angle in degrees at positive rate in degrees/s."""
     if speed <= 0:
         raise ValueError('Turn speed must be positive')
 
     drive_base.settings(turn_rate=speed)
-    drive_base.turn(angle, wait=wait)
+    drive_base.turn(angle)
 
 
 def gyro_curve(speed, radius, angle, kp=3.0):
@@ -207,9 +207,12 @@ def run_0():
     #Money Run
     RAM.reset_angle(0)
     LAM.reset_angle(0)
-    gyro_straight(640,700)
-    gyro_curve(50,60,45)
+    gyro_straight(680,700)
+    #gyro_curve(50,30,30)
+    gyro_turn(43,60)
     gyro_straight_stall(120,50)
+    #gyro_straight(-50,50)
+    #gyro_straight(50,50)
     LAM.run_angle(250,600)
     LAM.run_angle(250,-600)
     #gyro_turn(46,47)
@@ -227,23 +230,37 @@ def run_0():
     gyro_straight(-20,100)
     RAM.run_target(250,-100)
     #Completed Fungus
-    gyro_turn(67,50)
+    gyro_turn(69,50)
     #gyro_turn(70,50)
     gyro_straight(230,200)
     RAM.run_angle(200,180)
     RAM.run_angle(200,-180)
     gyro_turn(10,50)
+    gyro_straight(-30,100)
+    gyro_turn(5,50)
     #Completed Forest Elder
-    gyro_straight(-450,500)
+    gyro_straight(-400,500)
     RAM.run_angle(200,200)
+    #gyro_straight(-30,100)
     gyro_turn(-45,50)
     gyro_straight(200,50)    
-    gyro_straight(-200,500)
+    gyro_straight(-170,500)
     #Leaf Cutter Frenzy complete  
     gyro_turn(45,600) 
-    gyro_straight(430,700) 
+    gyro_straight(300,700) 
     gyro_turn(-90,600)
     gyro_straight(-800,700)
+#def run_1():
+   
+    #Forest Elder
+    #RAM.reset_angle
+    #gyro_straight(240, 700)
+    #RAM.run_angle(300,-165)
+    #gyro_straight(80,600)
+    #RAM.run_angle(300,80)
+    #gyro_straight(-140,600)
+    #RAM.run_angle(-175,125)
+    #gyro_straight(-200,650)
 
 def run_1():
     #Biocentric Arcitecture
@@ -283,6 +300,7 @@ def run_4():
 
     gyro_straight(-200, 200)
     gyro_straight(-200, 900)
+    
 def run_5():
    #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
@@ -367,12 +385,18 @@ def run_6():
     #gyro_straight(-200,900)
 
 def run_8():
-     #Flip the Rock and Reaching Roots
     RAM.reset_angle(0)
     LAM.reset_angle(0)
-    
-        
+    gyro_straight(650,700)
 
+    #gyro_curve(50,30,30)
+  #  gyro_turn(38,60)
+   # gyro_straight_stall(120,50)
+
+    #RAM.reset_angle(0)
+    #RAM.run_target(950,180)
+    
+    
 RUNS = (run_0, run_1, run_2, run_3, run_4, run_5, run_6, run_7, run_8)
 
 
