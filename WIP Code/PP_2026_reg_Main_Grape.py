@@ -290,33 +290,35 @@ def run_5():
     gyro_straight(420, 250)
     gyro_straight(-250, 200)
     #Completed Flip the Rock
-   
-    #RAM.run_target(150, -280,wait=False)
     gyro_turn(45, 37, wait=False)
     RAM.run_until_stalled(-150, duty_limit=30, then=Stop.HOLD)
-    #LAM.run_target(100, 160,wait=False)
-    gyro_straight(250, 900)
+    gyro_straight(290, 900)
     gyro_turn(-43, 37)
-    gyro_straight(380,900)
-    #Arrived at Reaching Roots
+    gyro_straight(350,900)
+    #Arrived at Reaching Roots, first flick
     RAM.run_angle(150,160)
-    RAM.run_angle(150,-50)
+    gyro_straight(-70, 50)
+    RAM.run_until_stalled(-150, duty_limit=30, then=Stop.HOLD)
+    gyro_straight(60, 50)
     RAM.control.limits(speed=1100, acceleration=20000)
+    #Second Flick
     RAM.run_target(1500, 0)
     #Got 20 points
-    #RAM.run_angle(150, 100,wait=False)
-    gyro_turn(-38,30,wait=False)
-    RAM.run_until_stalled(250, duty_limit=30, then=Stop.HOLD)
+    RAM.run_until_stalled(150, duty_limit=30, then=Stop.HOLD)
+    gyro_straight(-300,300)
+    gyro_turn(45, 100)
+    gyro_straight(370, 200)
+    gyro_turn(-45, 100)
+    RAM.run_until_stalled(-150, duty_limit=30, then=Stop.HOLD)
+    RAM.run_angle(200, 120)
+    gyro_straight(60, 100)
+    RAM.run_angle(300, 80)
+    gyro_turn(15, 100)
+    gyro_straight(-150, 200)
 
-    LAM.run_angle(100,160)
-    gyro_straight(50,50)
-    LAM.run_angle(100,-155)
-    gyro_straight(-50,900)
-    gyro_turn(38,50)
-    gyro_straight_stall(-900,900)
+    
+    
    
-
-
 def run_7():
     #The Big Tree   
     LAM.reset_angle(0)
@@ -367,9 +369,10 @@ def run_6():
     #gyro_straight(-200,900)
 
 def run_8():
-     #Flip the Rock and Reaching Roots
-    RAM.reset_angle(0)
-    LAM.reset_angle(0)
+    gyro_turn(45, 100)
+
+
+
     
         
 
