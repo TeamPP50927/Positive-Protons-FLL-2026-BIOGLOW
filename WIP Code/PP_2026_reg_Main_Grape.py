@@ -1,6 +1,6 @@
 
 """Positive Protons BIOGLOW - SPIKE Prime Pybricks single-file program.
-Last Modified: Oct 29, 2026
+Last Modified: Dec 20, 2026
 
 LEFT: previous run. RIGHT: next run.
 CENTER: execute selected run, then advance.
@@ -204,45 +204,40 @@ def attachment_move(motor, angle, speed=300):
 # --------------------------------------------------
 
 def run_0():
-    #Money Run
+#Money Run
     RAM.reset_angle(0)
     LAM.reset_angle(0)
-    gyro_straight(640,700)
-    gyro_curve(50,60,45)
+    gyro_straight(680,700)
+    gyro_turn(43,60)
     gyro_straight_stall(120,50)
     LAM.run_angle(250,600)
     LAM.run_angle(250,-600)
-    #gyro_turn(46,47)
-    #gyro_straight(105,700)
-    #LAM.run_target(500,600)
-    #gyro_straight(-70,700)
-    #LAM.run_angle(500,-300)
     #completed Keystone
-    gyro_straight(-300,700)
+    gyro_straight(-290,700)
     RAM.run_target(400,-300)
     gyro_turn(-40,51)
     #Completed Into the Past
-    gyro_straight(110,50)
-    RAM.run_target(600,200)
-    gyro_straight(-20,100)
-    RAM.run_target(250,-100)
-    #Completed Fungus
-    gyro_turn(67,50)
+    gyro_straight(70,50)
+    gyro_turn(68,50)
     #gyro_turn(70,50)
-    gyro_straight(230,200)
-    RAM.run_angle(200,180)
-    RAM.run_angle(200,-180)
+    gyro_straight(220,200)
+    RAM.run_angle(200,100)
+    #gyro_turn(10,50)
+    gyro_straight(-30,100)
+    #RAM.run_angle(200,-180)
     gyro_turn(10,50)
     #Completed Forest Elder
     gyro_straight(-450,500)
-    RAM.run_angle(200,200)
-    gyro_turn(-45,50)
+    #gyro_straight(-30,100)
+    gyro_turn(-35,50)
+    RAM.run_until_stalled(-900,duty_limit=30,then=Stop.HOLD)
     gyro_straight(200,50)    
-    gyro_straight(-200,500)
+    RAM.run_angle(1000,180)
+    gyro_straight(-190,500)
     #Leaf Cutter Frenzy complete  
     gyro_turn(45,600) 
-    gyro_straight(430,700) 
-    gyro_turn(-90,600)
+    gyro_straight(410,700) 
+    gyro_turn(-98,600)
     gyro_straight(-800,700)
 
 def run_1():
@@ -292,7 +287,7 @@ def run_5():
     #Completed Flip the Rock
     gyro_turn(45, 37, wait=False)
     RAM.run_until_stalled(-150, duty_limit=30, then=Stop.HOLD)
-    gyro_straight(290, 900)
+    gyro_straight(280, 900)
     gyro_turn(-43, 37)
     gyro_straight(350,900)
     #Arrived at Reaching Roots, first flick
@@ -302,7 +297,7 @@ def run_5():
     gyro_straight(60, 50)
     RAM.control.limits(speed=1100, acceleration=20000)
     #Second Flick
-    RAM.run_target(1500, 0)
+    RAM.run_target(2000, 0)
     #Got 20 points
     RAM.run_until_stalled(150, duty_limit=30, then=Stop.HOLD)
     gyro_straight(-300,300)
@@ -312,11 +307,17 @@ def run_5():
     RAM.run_until_stalled(-150, duty_limit=30, then=Stop.HOLD)
     RAM.run_angle(200, 120)
     gyro_straight(60, 100)
-    RAM.run_angle(300, 80)
+    RAM.run_angle(600, 150)
     gyro_turn(15, 100)
-    gyro_straight(-150, 200)
+    gyro_straight(-200, 200)
+    LAM.run_until_stalled(300, duty_limit=30, then=Stop.HOLD)
+    RAM.run_target(1500,0)
+    gyro_turn(-5,60)
+    gyro_straight(180, 200)
+    LAM.run_angle(200,-500)
+    gyro_straight(-200,200)
 
-    
+     
     
    
 def run_7():
