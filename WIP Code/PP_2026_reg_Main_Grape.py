@@ -1,6 +1,6 @@
 
 """Positive Protons BIOGLOW - SPIKE Prime Pybricks single-file program.
-Last Modified: Dec 203, 2026
+Last Modified: Dec 20, 2026
 
 LEFT: previous run. RIGHT: next run.
 CENTER: execute selected run, then advance.
