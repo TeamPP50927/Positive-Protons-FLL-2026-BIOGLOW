@@ -218,7 +218,7 @@ def run_0():
     #gyro_straight(-70,700)
     #LAM.run_angle(500,-300)
     #completed Keystone
-    gyro_straight(-290,700)
+    gyro_straight(-300,700)
     RAM.run_target(400,-300)
     gyro_turn(-40,51)
     #Completed Into the Past
